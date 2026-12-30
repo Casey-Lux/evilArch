@@ -6,6 +6,35 @@ El objetivo es **facilitar la exploración e instalación selectiva de herramien
 
 ---
 
+## Cadena de repositorios
+
+Este repositorio es el **último paso opcional** de una cadena de instalación para levantar un Arch Linux funcional y con herramientas seleccionadas:
+
+```text
+automaticArch  →  ArchRice  →  evilArch
+```
+
+* **Base prerrequisito — [automaticArch](https://github.com/Casey-Lux/automaticArch):** instala Arch Linux con UEFI + GPT, `NetworkManager`, `sudo`, `git`, `zsh` y usuario normal. Sigue su README desde el live de Arch hasta el reinicio.
+* **Entorno recomendado — [ArchRice](https://github.com/Casey-Lux/ArchRice):** despliega el escritorio (Qtile, Zsh, terminales, etc.) sobre la base de `automaticArch`. Se recomienda completarlo antes de instalar las herramientas, aunque `evilArch` solo necesita un Arch con `sudo`, `pacman`, `curl`, `tar`, `gpg` y `zsh`.
+* **Este repositorio — evilArch:** configura el repositorio BlackArch y añade herramientas de seguridad ofensiva de forma selectiva.
+
+### Flujo completo
+
+1. Instala la base con **[automaticArch](https://github.com/Casey-Lux/automaticArch)** y reinicia.
+2. Instala el entorno gráfico con **[ArchRice](https://github.com/Casey-Lux/ArchRice)** (opcional pero recomendado).
+3. Clona y ejecuta `evilArch` como usuario normal.
+
+```bash
+git clone https://github.com/Casey-Lux/evilArch.git
+cd evilArch
+chmod +x evil-tools.sh evil-zsh-aliases.sh
+./evil-tools.sh
+./evil-zsh-aliases.sh
+source ~/.zshrc
+```
+
+---
+
 ## Estructura del repositorio
 
 ```
@@ -29,8 +58,11 @@ chmod +x evil-tools.sh
 ### Opciones
 
 ```text
---repo-only   Solo configura el repositorio BlackArch; no instala herramientas
--h, --help    Muestra la ayuda
+Uso: ./evil-tools.sh [opciones]
+
+Opciones:
+  --repo-only   Solo configura el repositorio BlackArch; no instala herramientas
+  -h, --help    Muestra esta ayuda
 ```
 
 ### Qué hace
@@ -76,7 +108,7 @@ No se instalan automáticamente:
 
 Instala funciones Zsh para **consultar** el repositorio BlackArch usando `pacman`, sin instalar herramientas automáticamente.
 
-Ejecutar como usuario normal:
+Ejecutar como usuario normal (requiere `zsh` y `pacman`; idealmente con BlackArch ya configurado por `evil-tools.sh`):
 
 ```bash
 chmod +x evil-zsh-aliases.sh
@@ -129,3 +161,8 @@ No están diseñados para:
 * configuraciones genéricas
 
 ---
+
+## Repositorios relacionados
+
+* [automaticArch](https://github.com/Casey-Lux/automaticArch) — base Arch Linux (UEFI + GPT, red, `sudo`, `zsh`).
+* [ArchRice](https://github.com/Casey-Lux/ArchRice) — entorno gráfico y configuración de escritorio sobre esa base.
